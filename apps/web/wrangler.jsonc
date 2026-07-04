@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agentic-cloudflare-starter-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // Lets OpenNext route requests to itself (e.g. for on-demand ISR revalidation).
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "agentic-cloudflare-starter-web",
+    },
+  ],
+
+  // --- Custom domain (optional, once your zone is on Cloudflare) ---
+  // "routes": [{ "pattern": "yourdomain.dev", "custom_domain": true }],
+
+  "env": {
+    "preview": {
+      "name": "agentic-cloudflare-starter-web-preview",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "agentic-cloudflare-starter-web-preview",
+        },
+      ],
+    },
+    "production": {
+      "name": "agentic-cloudflare-starter-web-production",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "agentic-cloudflare-starter-web-production",
+        },
+      ],
+      // "routes": [{ "pattern": "yourdomain.dev", "custom_domain": true }]
+    },
+  },
+}

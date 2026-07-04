@@ -1,0 +1,27 @@
+@theme {
+  /* Brand */
+  --color-brand-50: oklch(0.97 0.02 250);
+  --color-brand-500: oklch(0.58 0.18 250);
+  --color-brand-600: oklch(0.5 0.19 250);
+  --color-brand-900: oklch(0.28 0.12 250);
+
+  /* Status (used by the health check status page) */
+  --color-status-ok: oklch(0.72 0.19 149);
+  --color-status-error: oklch(0.63 0.24 25);
+  --color-status-pending: oklch(0.75 0.15 85);
+
+  /* Surface */
+  --color-surface: oklch(0.99 0 0);
+  --color-surface-dark: oklch(0.21 0.01 250);
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing scale (4px base) */
+  --spacing: 4px;
+}

@@ -1,0 +1,5 @@
+# Copy this file to `.dev.vars` for local development (that file is gitignored).
+# Production/preview secrets are NOT read from here — see the root README's
+# "Environments" section for how to set those via `wrangler secret put`.
+
+EXAMPLE_SECRET=replace-me

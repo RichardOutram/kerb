@@ -1,0 +1,107 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agentic-cloudflare-starter-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+  },
+  // Non-secret config. ALLOWED_ORIGIN gates CORS for browser requests from apps/web.
+  "vars": {
+    "ALLOWED_ORIGIN": "http://localhost:3000",
+  },
+  // Base (default/local dev) bindings. `wrangler dev` uses these with local
+  // simulated storage unless you pass `--remote` or add `"remote": true`.
+  // Replace the placeholder IDs below with real ones — see the "Cloudflare setup"
+  // section in the root README for the one-line `--update-config` commands that
+  // create these and patch this file automatically.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agentic-cloudflare-starter-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "agentic-cloudflare-starter-uploads",
+    },
+  ],
+  // --- Where to add a new binding later ---
+  // Workers AI (no extra resource to create, always runs remotely):
+  //   "ai": { "binding": "AI" }
+  // Vectorize (vector search / RAG):
+  //   "vectorize": [{ "binding": "VECTOR_INDEX", "index_name": "my-index" }]
+  // Browser Rendering (headless browser automation):
+  //   "browser": { "binding": "BROWSER" }
+  // Queues (async background processing):
+  //   "queues": { "producers": [{ "binding": "MY_QUEUE", "queue": "my-queue" }] }
+  // After adding a binding here, run `pnpm --filter @agentic-cloudflare-starter/api cf-typegen`
+  // to regenerate src/env.d.ts.
+  // --- Custom domain (optional, once your zone is on Cloudflare) ---
+  // "routes": [{ "pattern": "api.yourdomain.dev", "custom_domain": true }],
+  "env": {
+    "preview": {
+      "name": "agentic-cloudflare-starter-api-preview",
+      "vars": {
+        "ALLOWED_ORIGIN": "REPLACE_WITH_PREVIEW_WEB_URL",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "agentic-cloudflare-starter-db-preview",
+          "database_id": "REPLACE_WITH_PREVIEW_D1_DATABASE_ID",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CACHE",
+          "id": "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID",
+        },
+      ],
+      "r2_buckets": [
+        {
+          "binding": "UPLOADS",
+          "bucket_name": "agentic-cloudflare-starter-uploads-preview",
+        },
+      ],
+    },
+    "production": {
+      "name": "agentic-cloudflare-starter-api-production",
+      "vars": {
+        "ALLOWED_ORIGIN": "REPLACE_WITH_PRODUCTION_WEB_URL",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "agentic-cloudflare-starter-db-production",
+          "database_id": "REPLACE_WITH_PRODUCTION_D1_DATABASE_ID",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CACHE",
+          "id": "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID",
+        },
+      ],
+      "r2_buckets": [
+        {
+          "binding": "UPLOADS",
+          "bucket_name": "agentic-cloudflare-starter-uploads-production",
+        },
+      ],
+      // "routes": [{ "pattern": "api.yourdomain.dev", "custom_domain": true }]
+    },
+  },
+}

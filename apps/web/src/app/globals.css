@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "./design-tokens.css";
+
+body {
+  background: light-dark(var(--color-surface), var(--color-surface-dark));
+  color-scheme: light dark;
+}
